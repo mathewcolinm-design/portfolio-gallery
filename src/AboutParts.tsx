@@ -77,7 +77,7 @@ export function Process(){
    let frame=0,active=-1
    const measure=()=>{
      frame=0
-     const middle=innerHeight*.54
+     const middle=innerHeight*(innerWidth<760 ? .47 : .54)
      let nearest=Infinity,next=0
      cards.forEach((el,i)=>{
        const r=el.getBoundingClientRect()

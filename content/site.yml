@@ -88,34 +88,12 @@ what_i_do:
     icon: workflow
 
 toolkit:
-  - name: Figma
-    use: UI design and design systems
-  - name: Figma MCP
-    use: Generating on-brand assets at scale
-  - name: Claude Code
-    use: Building sites, scripts and design automations
-  - name: Framer
-    use: Web design and prototypes
-  - name: After Effects
-    use: Motion and product films
-  - name: ElevenLabs
-    use: Voiceover for product films
-  - name: Illustrator
-    use: Brand and vector work
-  - name: Lottie
-    use: Product animation
-  - name: Higgsfield
-    use: Image and video generation
-  - name: Magnific
-    use: Upscaling and image refinement
-  - name: Midjourney
-    use: Early visual exploration
-  - name: Maze
-    use: Usability testing
-  - name: Premiere Pro
-    use: Video editing
-  - name: Notion
-    use: Writing and planning
+  - name: Design
+    use: Figma, Framer
+  - name: Creative production
+    use: Adobe Creative Suite, Lottie
+  - name: AI
+    use: Claude Code, Midjourney, ElevenLabs
 
 # Design process (How I work page) ─────────────────────────────────
 # The stages, in order. "loop: true" marks the stages that repeat until

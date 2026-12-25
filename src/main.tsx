@@ -2,8 +2,8 @@ import {paintPointer} from './paintPointer'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
 import {useState, useEffect, useLayoutEffect, useRef} from 'react'
-import {IconContext,SquaresFour as LayoutGrid,List,Check,Play,FilmSlate as Clapperboard,Pause,Moon,Sun} from '@phosphor-icons/react'
-import {projects, experiments, profile, education, toolkit, type Project, type Block, type Shot} from './data/content'
+import {BehanceLogo,LinkedinLogo,CaretDown,IconContext,SquaresFour as LayoutGrid,List,Check,Play,FilmSlate as Clapperboard,Pause,Moon,Sun} from '@phosphor-icons/react'
+import {projects, experiments, profile, education, toolkit, skills, type Project, type Block, type Shot} from './data/content'
 import '@fontsource-variable/dm-sans'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
@@ -113,6 +113,43 @@ function ThemeToggle(){
  </button>
 }
 
+function MobileToggle({chapters=false}:{chapters?:boolean}){
+ const [open,setOpen]=useState(false)
+ const trigger=useRef<HTMLButtonElement>(null)
+ const id=chapters?'chapter-menu':'site-menu'
+ useEffect(()=>{
+   if(!open)return
+   const panel=document.getElementById(id)!
+   const outside=(e:Event)=>{
+     const target=e.target as Node
+     if(!panel.contains(target)&&!trigger.current?.contains(target))setOpen(false)
+   }
+   const close=()=>setOpen(false)
+   const escape=(e:KeyboardEvent)=>{
+     if(e.key==='Escape'){close();trigger.current?.focus()}
+   }
+   const desktop=matchMedia('(min-width:760px)')
+   desktop.addEventListener('change',close)
+   document.addEventListener('pointerdown',outside)
+   document.addEventListener('focusin',outside)
+   document.addEventListener('keydown',escape)
+   panel.addEventListener('click',close)
+   window.addEventListener('pagehide',close)
+   return ()=>{
+     desktop.removeEventListener('change',close)
+     document.removeEventListener('pointerdown',outside)
+     document.removeEventListener('focusin',outside)
+     document.removeEventListener('keydown',escape)
+     panel.removeEventListener('click',close)
+     window.removeEventListener('pagehide',close)
+   }
+ },[id,open])
+ return <button ref={trigger} type="button" className={chapters?'mobileToggle chapterToggle':'mobileToggle menuToggle'}
+   aria-label={chapters?'Project sections':'Menu'} aria-controls={id} aria-expanded={open} onClick={()=>setOpen(!open)}>
+   {chapters?<>Sections <CaretDown size={14} weight="bold"/></>:<span aria-hidden="true"/>}
+ </button>
+}
+
 function Header(){
  useEffect(()=>{
    let scroll:Lenis|undefined
@@ -143,7 +180,8 @@ function Header(){
  return <header><div className="wrap top">
    {current?<><Contents p={current}/><ThemeToggle/></>:<>
      <a className="signature" href="/" aria-label="Mathew Colin home">{profile.name}</a>
-     <nav className="siteLinks" aria-label="Portfolio">
+     <MobileToggle/>
+     <nav id="site-menu" className="siteLinks" aria-label="Portfolio">
      {tabs.slice(1).map(({href,name})=><a href={href} key={href} aria-current={activePage===href?'page':undefined}>{name}</a>)}
      </nav>
      <a className="resumeLink" href="/Mathew-Colin-Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -170,7 +208,7 @@ function Email(){
 function Footer(){
  return <footer><div className="wrap">
  {path!=='/contact'&&<><a href="/contact" className="talk">Contact</a><Email/></>}
- <div className="bottom"><small>© {new Date().getFullYear()} {profile.name}</small><a href={profile.linkedin}>LinkedIn</a>{profile.behance&&<a href={profile.behance}>Behance</a>}<a href="#top" aria-label="Back to top">Back to top</a></div></div></footer>
+ <div className="bottom"><small>© {new Date().getFullYear()} {profile.name}</small><a className="social" aria-label="LinkedIn" href={profile.linkedin}><LinkedinLogo size={24} aria-hidden="true"/><span>LinkedIn</span></a>{profile.behance&&<a className="social" aria-label="Behance" href={profile.behance}><BehanceLogo size={26} aria-hidden="true"/><span>Behance</span></a>}<a href="#top" aria-label="Back to top">Back to top</a></div></div></footer>
 }
 function Contact(){
  return <div className="detail contact chapter"><div className="status">{profile.availability}</div><h1>Let’s talk.</h1><p className="lead">Have a <strong>product role</strong> or <strong>project</strong> in mind? Send me a note.</p><Email/><a className="back" href="/#work">Back to projects</a></div>
@@ -319,32 +357,37 @@ function Contents({p}:{p:Project}){
  const [active,set]=useState(-1)
  useLayoutEffect(()=>{
    const strip=nav.current!
+   if(innerWidth<760)return
    const link=strip.querySelector<HTMLElement>('[aria-current]')
    if(!link)return
    const center=link.offsetLeft+(link.offsetWidth-strip.clientWidth)/2
    strip.scrollTo({left:center,behavior:reduced.matches?'instant':'smooth'})
  },[active])
  useEffect(()=>{
-   if(!window.IntersectionObserver)return
    const sections=Array.from(document.querySelectorAll('article section'))
-   let observer:IntersectionObserver
-   function watch(){
-     observer?.disconnect()
-     const line=Math.round((innerHeight+nav.current!.closest('header')!.offsetHeight)/2)
-     observer=new IntersectionObserver(entries=>{
-       const hit=entries.find(entry=>entry.isIntersecting)
-       if(hit)set(sections.indexOf(hit.target))
-       else set(previous=>entries.some(entry=>entry.target===sections[previous])?-1:previous)
-     },{rootMargin:'-'+line+'px 0px -'+(innerHeight-line-1)+'px 0px'})
-     sections.forEach(el=>observer.observe(el))
+   const header=nav.current!.closest('header')!
+   let frame=0,previous=-1
+   function measure(){
+     frame=0
+     const line=innerWidth<760 ? header.offsetHeight+42 : (innerHeight+header.offsetHeight)/2
+     const next=sections.findIndex(el=>{
+       const rect=el.getBoundingClientRect()
+       return rect.top<=line && rect.bottom>line
+     })
+     if(next!==previous){previous=next;set(next)}
    }
-   watch()
-   window.addEventListener('resize',watch)
-   return ()=>{observer.disconnect();window.removeEventListener('resize',watch)}
+   function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
+   const resize=new ResizeObserver(schedule)
+   resize.observe(document.querySelector('article')!)
+   measure()
+   window.addEventListener('scroll',schedule,{passive:true})
+   window.addEventListener('resize',schedule)
+   return ()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
  },[])
  return <>
    <a className="projectBack" href={projectOrigin()}><Play size={12} aria-hidden="true"/>back</a>
-   <nav className="sectionNav" ref={nav} aria-label="Project sections">
+   <MobileToggle chapters/>
+   <nav id="chapter-menu" data-lenis-prevent className="sectionNav" ref={nav} aria-label="Project sections">
      {p.story.map((s,i)=><a key={s.id} aria-current={active===i?'location':undefined} href={'#'+s.id}>{s.title}</a>)}
    </nav>
  </>
@@ -366,7 +409,9 @@ function About(){
  return <div className="about"><section className="bio"><div className="status">{profile.availability}</div><h1>{profile.name}</h1><p className="lead">{emphasis(profile.about)}</p>
  <p className="lead">At <strong>Certinal</strong>, I led a brand redesign, produced product demos for hospital sales teams and built a Figma workflow for <strong>850+ assets across 13 website sections.</strong></p>
  <a className="cv" href="/Mathew-Colin-Resume.pdf" target="_blank" rel="noopener">Resume</a></section>
- <div className="rows"><Experience/><Process/><section className="chapter credentials"><h2>Tools</h2><p>{toolkit.map(t=>t.name).join(' · ')}</p>
+ <div className="rows"><Experience/><Process/><section className="chapter credentials"><h2>Tools</h2>
+ <dl className="toolGroups">{toolkit.map(t=><div key={t.name}><dt>{t.name}</dt><dd>{t.use}</dd></div>)}</dl>
+ <h2>Skills</h2><ul className="skillList">{skills.map(skill=><li key={skill}>{skill}</li>)}</ul>
  <h2>Education</h2>{education.map(e=><p key={e.name}>{e.name}<small>{e.place} · {e.dates}</small></p>)}</section></div></div>
 }
 function Page(){
