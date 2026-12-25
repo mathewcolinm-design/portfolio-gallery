@@ -13,6 +13,7 @@ import {Collection,Opening,NextProjects,indexed} from './Collection'
 import {startPageMotion} from './pageMotion'
 import {homeIntro} from './homeIntro'
 import {framePointer} from './pointerMotion'
+import {Analytics} from '@vercel/analytics/react'
 
 const path=location.pathname.replace(/\/$/,'')||'/'
 const current=projects.find(p=>path==='/work/'+p.slug)
@@ -380,6 +381,6 @@ function Page(){
 }
 document.title=(current?.name||tab?.name||(path==='/contact'?'Contact':'Page not found'))+' — '+profile.name
 const root=createRoot(document.getElementById('root')!)
-flushSync(()=>root.render(<IconContext.Provider value={{weight:"fill",size:20}}><div id="top"/><Header/><main className="wrap"><Page/></main><Footer/><ProjectCursor/></IconContext.Provider>))
+flushSync(()=>root.render(<IconContext.Provider value={{weight:"fill",size:20}}><div id="top"/><Header/><main className="wrap"><Page/></main><Footer/><ProjectCursor/><Analytics/></IconContext.Provider>))
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
 homeIntro(startPageMotion)
