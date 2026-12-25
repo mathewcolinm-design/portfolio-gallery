@@ -223,6 +223,7 @@ export type Project = {
   cover?: string;
   thumbnail?: string;
   cardImage?: string;
+  poster?: string;
 };
 
 type ProjectSource = { meta: Raw; story: string }
@@ -328,6 +329,7 @@ function loadProject(path: string, source: ProjectSource): Project & { order: nu
     metrics: results.length ? results : undefined,
     shots,
     cover, thumbnail,
+    poster: images.find(([path]) => /\/thumbnail\.(webp|png|jpe?g|avif)$/i.test(path))?.[1],
     cardImage: projectImages[`../../content/projects/${slug}/${optionalText(meta,"cardImage")}`],
   };
 }

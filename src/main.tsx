@@ -37,16 +37,22 @@ function ProjectCursor(){
      const top=Math.min(y+22,innerHeight-node.offsetHeight-6)
      node.style.translate=left+'px '+top+'px'
    })
-   const hide=()=>{pointer.cancel();node.hidden=true}
+   let active:HTMLAnchorElement|null=null
+   const hide=()=>{active=null;pointer.cancel();node.hidden=true}
+   function syncColor(event?:Event){
+     if(!active||(event&&event.target!==active))return
+     for(const key of ['--chip','--label'])node.style.setProperty(key,active.style.getPropertyValue(key))
+   }
    let last:PointerEvent|undefined
    function update(e:PointerEvent,hit=e.target){
      last=e
      const target=hit instanceof Element?hit.closest<HTMLAnchorElement>('.tile h2 a,a.next,a[data-label]'):null
      if(!target||!enabled.matches||reduced.matches||e.pointerType!=='mouse'||e.buttons){if(!node.hidden)hide();return}
      const text=target.dataset.label||(target.matches('.next')?'Next project':'View project')
-     if(node.hidden||node.textContent!==text){
+     if(active!==target||node.textContent!==text){
+       active=target
        node.textContent=text
-       for(const key of ['--chip','--label'])node.style.setProperty(key,target.style.getPropertyValue(key))
+       syncColor()
      }
      if(node.hidden)node.hidden=false
      pointer.move(e.clientX,e.clientY)
@@ -54,6 +60,7 @@ function ProjectCursor(){
    const track=framePointer((x,y)=>{if(last)update(last,document.elementFromPoint(x,y))})
    const refresh=()=>{if(last&&enabled.matches&&!reduced.matches)track.move(last.clientX,last.clientY)}
    const reset=()=>{last=undefined;track.cancel();hide()}
+   document.addEventListener('projectcolor',syncColor)
    document.addEventListener('pointermove',update)
    document.addEventListener('pointerleave',reset)
    document.addEventListener('pointerdown',reset)
@@ -62,6 +69,7 @@ function ProjectCursor(){
    window.addEventListener('blur',reset)
    return ()=>{
      reset()
+     document.removeEventListener('projectcolor',syncColor)
      document.removeEventListener('pointermove',update)
      document.removeEventListener('pointerleave',reset)
      document.removeEventListener('pointerdown',reset)

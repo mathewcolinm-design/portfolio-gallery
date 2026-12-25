@@ -14,7 +14,7 @@ const entries:Item[]=projects.map(p=>{
  const file=(n:string)=>p.shots.find(s=>s.src?.includes(n))?.src
  const poster=p.slug==='certinal-brand'?file('09-website'):p.slug==='pricepal'?file('08-overview'):p.cover
  return {id:p.slug,name:p.name,title:p.projectTitle,category:p.categories.includes('Case studies')?1:p.categories.includes('Motion')?2:3,url:'/work/'+p.slug,p,
- poster:poster||p.cover,alt:p.slug==='certinal-brand'?file('08-stationery'):p.slug==='pricepal'?p.cover:undefined,
+ poster:p.poster||poster||p.cover,alt:p.poster?undefined:p.slug==='certinal-brand'?file('08-stationery'):p.slug==='pricepal'?p.cover:undefined,
  movie:p.thumbnail||p.shots.find(s=>/\.(mp4|webm)($|\?)/.test(s.src||''))?.src}
 })
 entries.push({id:'type-study',name:'Play',title:'Variable type study',category:3,url:'/playground#type-study'})
@@ -61,8 +61,18 @@ function Artwork({item,live=false}:{item:Item;live?:boolean}){
      item.id==='type-study'?<div className="typeCard"><span>Play</span></div>:
      <div className="filmPoster"><span>Certinal</span><span>Product films</span><small>4K &nbsp; / &nbsp; 2026</small></div>}
     {item.alt&&<img className="alternate" src={item.alt} alt="" loading="lazy"/>}
-    {src&&(/\.gif($|\?)/i.test(src)?<img className={playing?"reel ready": "reel"} src={src} alt=""/>:
-      <video ref={movie} className={playing?"reel active":"reel"} key={src} src={src} playsInline loop muted onPlaying={e=>e.currentTarget.dataset.ready="true"}/>)}
+    {src&&(/\.gif($|\?)/i.test(src)?<img className={playing?"reel ready": "reel"} src={src} alt="" onLoad={e=>paintPointer(box.current,e.currentTarget,true)}/>:
+      <video ref={movie} className={playing?"reel active":"reel"} key={src} src={src} playsInline loop muted onPlaying={e=>{
+        const clip=e.currentTarget
+        clip.dataset.ready="true"
+        if(!item.p?.thumbnail||clip.dataset.sampled)return
+        clip.dataset.sampled="true"
+        paintPointer(box.current,clip,true)
+        // Try again after an opening black frame without sampling every frame.
+        clip.addEventListener('timeupdate',()=>{
+          if(clip.isConnected)paintPointer(box.current,clip,true)
+        },{once:true})
+      }}/>)}
    </div>
  </div>
 }
