@@ -1,0 +1,234 @@
+﻿# ──────────────────────────────────────────────────────────────────
+# Site text. Edit anything to the right of a colon, save, and the
+# preview updates. Projects live in content/projects/ (one folder each).
+# Full guide: EDITING.md at the root of this repository.
+#
+# Tips
+# • Keep the two-space indents exactly as they are.
+# • If a line contains a colon followed by a space (": "), wrap the
+#   whole text in double quotes: "Like this: example".
+# ──────────────────────────────────────────────────────────────────
+
+# About you ─────────────────────────────────────────────────────────
+name: mc
+email: mathewcolinm@gmail.com
+linkedin: https://linkedin.com/in/mathew-colin/
+behance: https://www.behance.net/mathewcolin
+
+# A short paragraph about you, shown at the top of the Path page.
+about: I design **trading interfaces and dashboards** for fintech, SaaS and Web3 products. I use **motion graphics** to explain software and build **AI-assisted workflows** for visual production.
+
+# The small line with a + mark under the opening statement.
+availability: Available for full-time roles
+
+# Homepage introduction.
+# Wrap key phrases in **double asterisks** to give them darker text.
+intro:
+  bold: I’m Mathew Colin, a product designer working across fintech, SaaS and Web3.
+  soft: I design trading interfaces and dashboards, and use motion to explain how they work.
+
+# Numbers (version 2 only) ──────────────────────────────────────────
+# Shown under the opening statement in site-v2. The first one is shown
+# largest. Only use numbers you can back up. "project" (optional) links
+# to that project's folder name.
+numbers:
+  - value: 142K+
+    label: Waitlist signups for the Avitus beta
+    project: avitus
+  - value: 400K+
+    label: Impressions from two launch videos
+    project: avitus-motion
+  - value: 850+
+    label: On-brand website assets from one Figma workflow
+    project: certinal-brand
+  - value: 3+
+    label: Years designing products
+
+# Page headings ─────────────────────────────────────────────────────
+# Each page opens with a black word and a grey sentence.
+pages:
+  work:
+    bold: Selected work.
+    soft: Products, brands and films I’ve designed recently.
+  how:
+    bold: How I work.
+    soft: Design it properly by hand. Then build the machine that makes more of it.
+  path:
+    bold: The path.
+    soft: I started on a support desk, hearing every way an app can confuse people. Now I design those problems out before they ship.
+  hello:
+    bold: Say hello.
+    soft: I’m looking for my next full-time product role, and my inbox is open.
+
+# How I work page ───────────────────────────────────────────────────
+# Each item can have an icon. Available icons: interface, layout, system,
+# layers, research, search, people, brand, palette, shapes, motion, film,
+# workflow, code, mail.
+what_i_do:
+  - name: Product & UX design
+    line: Websites, web apps and mobile apps, from first flow to developer-friendly handoff. Web3 is my specialty, but not my limit.
+    icon: interface
+  - name: Design systems
+    line: Tokens, components and patterns, so the hundredth screen looks like the first.
+    icon: system
+  - name: User research & testing
+    line: Interviews, surveys and usability tests that find the friction before users do.
+    icon: research
+  - name: Brand identity
+    line: Identities that hold up everywhere, from the logo kit to the event booth.
+    icon: brand
+  - name: Motion graphics
+    line: I bring static stuff to life. Scroll-stopping visuals and stories you can feel in a few seconds. Movement with meaning, not motion for motion's sake.
+    icon: motion
+  - name: Video editing
+    line: I cut the fluff and keep the story. Quick, clean edits for reels, long-form and product films.
+    icon: film
+  - name: AI design workflows
+    line: Figma and Claude Code workflows that turn one good design into hundreds of on-brand assets.
+    icon: workflow
+
+toolkit:
+  - name: Figma
+    use: UI design and design systems
+  - name: Figma MCP
+    use: Generating on-brand assets at scale
+  - name: Claude Code
+    use: Building sites, scripts and design automations
+  - name: Framer
+    use: Web design and prototypes
+  - name: After Effects
+    use: Motion and product films
+  - name: ElevenLabs
+    use: Voiceover for product films
+  - name: Illustrator
+    use: Brand and vector work
+  - name: Lottie
+    use: Product animation
+  - name: Higgsfield
+    use: Image and video generation
+  - name: Magnific
+    use: Upscaling and image refinement
+  - name: Midjourney
+    use: Early visual exploration
+  - name: Maze
+    use: Usability testing
+  - name: Premiere Pro
+    use: Video editing
+  - name: Notion
+    use: Writing and planning
+
+# Design process (How I work page) ─────────────────────────────────
+# The stages, in order. "loop: true" marks the stages that repeat until
+# the design holds up; they're drawn together as one loop.
+process_intro: Every project starts with a problem, not a screen. I work in rounds, and the rounds only stop when real people can use the thing without help.
+process:
+  - name: Understand the problem
+    line: Who is this for, what are they trying to do, and where does it hurt? I talk to users and map the journey as it is today, friction and all.
+    methods: [User interviews, Surveys, Journey mapping]
+  - name: Define what matters
+    line: I turn what I learned into a clear problem statement and a few rules the design has to meet, and agree them with product and engineering before drawing anything.
+    methods: [Problem framing, Information architecture]
+  - name: Explore ideas
+    line: Many rough options before one polished one. Sketches, flows and wireframes, compared side by side so the best idea wins, not the first.
+    methods: [User flows, Wireframing]
+  - name: Design
+    line: The chosen direction becomes real screens, built on a design system so every state, edge case and screen size holds together.
+    methods: [Visual design, Design systems, Accessibility]
+    loop: true
+  - name: Prototype
+    line: Interactive prototypes in Figma or Framer, close enough to the real thing that people react honestly.
+    methods: [Prototyping, Interaction design]
+    loop: true
+  - name: Test
+    line: Usability tests with real people. Wherever they hesitate, I go back to the design and try again.
+    methods: [Usability testing, Maze]
+    loop: true
+  - name: Ship and hand off
+    line: Clean specs and components engineering can build from directly, then I watch how it's used and feed that into the next round.
+    methods: [Design-to-dev handoff, Agile]
+
+# Path page ─────────────────────────────────────────────────────────
+# Company logos come from content/logos/ (e.g. tech-mahindra.png).
+# Newest first. The page shows them oldest to newest as a timeline,
+# with the first entry here marked as your current role.
+career:
+  - role: Brand & Creative Designer
+    company: Certinal
+    project: certinal-brand
+    dates: Jun 2026 – Nov 2026
+    summary: Led the brand revamp end to end with marketing and leadership, across the logo kit, brand deck, website and event booths. Built an AI-assisted Figma workflow that produced 850+ on-brand website assets, and produced the product demo films from script to 4K edit.
+  - role: UI/UX Designer
+    company: Asva Labs
+    preview: Tetra — Cross-chain trading
+    dates: Aug 2025 – Jan 2026
+    place: Remote
+    summary: Led UI/UX for Tetra, a multi-asset decentralized exchange, including cross-chain trading on Hyperliquid, Solana and Arbitrum. Built and maintained its Figma design system and ran usability reviews on complex trading flows.
+  - role: UI/UX Designer
+    company: MATQCODE (FXDX)
+    project: fxdx
+    dates: Jul 2024 – Aug 2025
+    place: Bengaluru
+    summary: Redesigned the FXDX trading platform and built its design system from scratch. Designed Avitus, a Web3 gaming beta that reached 142,000+ waitlist signups and 1,300+ concurrent users. My motion and social work for Avitus generated over a million impressions.
+  - role: Junior Product Designer
+    company: Swftconnect
+    preview: Profile builder and team dashboard
+    dates: Aug 2023 – Jan 2024
+    place: UK, remote
+    summary: Ran user interviews, surveys and usability tests for a SaaS profile builder and team dashboard, and helped build its design system.
+  - role: Technical Support Associate
+    company: Tech Mahindra
+    preview: Internet and app support
+    dates: Feb 2021 – May 2023
+    place: Chennai
+    summary: Resolved internet and in-app issues for end users, which taught me where products frustrate people.
+
+# Internships, shown in their own section under the career path.
+internships:
+  - role: Graphic Design & Video Editing Intern
+    company: Jaya Television
+    dates: Jan 2020 – Feb 2020
+    place: Chennai
+    summary: Edited video and created broadcast graphics for television.
+
+education:
+  - name: Bachelor of Electronic Media
+    place: University of Madras, Chennai
+    dates: 2017 – 2020
+  - name: Advanced UI/UX Design
+    place: Aspira Design, Chennai
+    dates: "2023"
+  - name: "Digital Skills: User Experience"
+    place: Accenture
+    dates: "2024"
+
+skills:
+  - Product design
+  - User research
+  - Journey mapping
+  - Information architecture
+  - Prototyping
+  - Usability testing
+  - Interaction design
+  - Design systems
+  - Accessibility (WCAG)
+  - Brand identity
+  - Motion graphics
+  - Video production
+
+# Other work (listed under the projects on the Work page) ───────────
+# To show an image, put it in content/other-work/ and add a line
+# "image: file-name.webp" to the item.
+other_work:
+  - title: Avitus campaign motion
+    note: Motion and social pieces for Avitus
+  - title: Certinal product film
+    note: Frames from a product demo film
+  - title: Certinal event booth
+    note: The new identity at full scale
+  - title: Asset workflow
+    note: Website assets generated through Figma
+  - title: Avitus pitch deck
+    note: Investor pitch deck for Avitus
+  - title: Broadcast graphics
+    note: Graphics from my time at Jaya TV
+

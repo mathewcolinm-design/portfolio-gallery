@@ -1,0 +1,21 @@
+html.introducing{scrollbar-gutter:stable;overflow:hidden;overscroll-behavior:none}
+#home-intro{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:var(--paper);touch-action:none;color:var(--ink);
+}
+
+.introClip{overflow:hidden}
+#home-intro:not(.running) .introMark{visibility:hidden}
+.introMark{font-size:14px;line-height:19px;font-weight:500;letter-spacing:-.025em;text-align:center}
+.introLabel,.introLine{position:relative}
+.running .introLabel{animation:introUp .56s cubic-bezier(.22,1,.36,1) both}
+.introLine{margin-top:7px;height:1px;background:currentColor;transform-origin:left}
+.running .introLine{animation:introFill 2.45s .22s cubic-bezier(.42,0,.2,1) both}
+@keyframes introUp{from{transform:translate3d(0,120%,0)}}
+@keyframes introFill{
+  0%{transform:scaleX(0)}
+  35%,41%{transform:scaleX(.39)}
+  76%,81%{transform:scaleX(.84)}
+  100%{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){#home-intro{display:none}}
