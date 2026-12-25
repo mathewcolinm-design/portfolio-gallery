@@ -90,6 +90,7 @@ const pageText = (key: string) => {
 
 export const profile = {
   name: text(SITE, site, "name"),
+  monogram: text(SITE, site, "monogram"),
   email: text(SITE, site, "email"),
   linkedin: text(SITE, site, "linkedin"),
   behance: optionalText(site, "behance"),

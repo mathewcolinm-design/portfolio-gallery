@@ -187,7 +187,7 @@ function Header(){
  },[])
  return <header><div className="wrap top">
    {current?<><Contents p={current}/><ThemeToggle/></>:<>
-     <a className="signature" href="/" aria-label="Mathew Colin home">{profile.name}</a>
+     <a className="signature" href="/" aria-label={profile.name+' home'}>{profile.monogram}</a>
      <MobileToggle/>
      <nav id="site-menu" className="siteLinks" aria-label="Portfolio">
      {tabs.slice(1).map(({href,name})=><a href={href} key={href} aria-current={activePage===href?'page':undefined}>{name}</a>)}
